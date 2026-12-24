@@ -16,8 +16,8 @@ HTML-Dokument, ohne Server, ohne Tracking, ohne externe Abhängigkeiten.
 | **Weihnachtsgruß** | Acht Rentiere und ein Schlitten landen auf einem verschneiten Dach, der Weihnachtsmann wirft einen Umschlag mit dem Namen des Empfängers. |
 | **Familien-Weihnachtskarte** | Bis zu 60 Empfänger auf einmal, jeder mit eigenem Link und eigener Anrede; Textvorschläge und eine gedruckte Klappkarte (ein Blatt A4) mit Foto und QR-Code. |
 | **Siegel und Beigaben** | Vier Siegel (Herz, Anker, Kompass, Initialen); in der Flasche Muschel, Sand, Rosen, Schlüssel oder Piratenschiff, im Umschlag Tannenzweig, Kugel, Zuckerstange, Strohstern oder Lebkuchen. |
-| **Foto im Brief** | Auf Wunsch liegt ein Foto als Sofortbild bei und entwickelt sich beim Lesen. Es wird auf dem Gerät verkleinert und steckt selbst im Link. |
-| **Kurze Links** | Der Brief wird mit einem eigenen Verfahren verdichtet: im Mittel rund 115 Zeichen, ohne fremden Kurzlink-Dienst. |
+| **Fotokarte** | Aus einem eigenen Foto malt die Seite auf dem Gerät eine Karte (1440 × 1800 Pixel) mit Sofortbild vor Dorf oder Strand. Sie geht mit dem Link darunter als eine Nachricht in den Chat. |
+| **Kurze Links** | Der Brief wird mit einem eigenen Verfahren verdichtet: im Mittel rund 100 Zeichen, ohne fremden Kurzlink-Dienst. |
 | **Musik** | Beim Weihnachtsgruß klingt zum Anflug eine Melodie mit Schlittenschellen, beim Lesen leise eine Spieluhr. Die Note oben rechts schaltet sie aus. |
 | **Rätselschloss** | Die Post öffnet sich nur mit der richtigen Antwort. Die Nachricht ist damit wirklich verschlüsselt (AES-256), die Antwort steht nicht im Link. |
 | **Erst ab einem Datum** | Vorher zeigt die Karte Datum, Restzeit und den Grund fürs Warten. |
@@ -36,8 +36,9 @@ Wunsch verschließen, Link erstellen und selbst verschicken. Der Empfänger tipp
 Flasche oder das Siegel an.
 Die ganze Nachricht steht im Link hinter „#“; dieser Teil wird nicht an einen Server
 übertragen. Der Link läuft nicht ab, lässt sich aber auch nicht zurückholen. Ein Foto
-steckt stark verkleinert ebenfalls im Link; der wird dadurch rund 2.500 Zeichen lang. Bei der
-Familienkarte lässt es sich auf den Druck beschränken.
+steht nicht im Link: „Foto mit Link verschicken“ gibt die fertige Karte an die Teilen-Funktion des
+Geräts. In Safari und am iPhone wird der Link dabei kopiert und im Chat unter dem Bild eingesetzt.
+Ohne Teilen-Funktion wird die Karte gespeichert.
 Alles läuft ausschließlich im Browser; es wird nichts gespeichert und nichts übertragen.
 
 ---
@@ -49,13 +50,14 @@ Alles läuft ausschließlich im Browser; es wird nichts gespeichert und nichts �
 - Antworten werden großzügig verglichen: Groß- und Kleinschreibung, Satzzeichen, Leerzeichen und „und“ spielen keine Rolle, Umlaute gelten auch als „ae“, „oe“, „ue“.
 - Das Datum richtet sich nach der Uhr des Geräts.
 - Eine Nachricht hat höchstens 900 Zeichen, die Geheimtinte 120.
-- Ein Foto kommt mit höchstens 240 × 176 Punkten an; feine Einzelheiten gehen verloren.
+- Safari gibt Bild und Text nicht verlässlich zusammen weiter; deshalb dort der Weg über die Zwischenablage. Das Rätselschloss schützt das Foto nicht.
+- Links vom 24.12.2026 mit eingebettetem kleinem Foto bleiben lesbar.
 - Sehr lange Links können manche Dienste abschneiden; die Seite erkennt das an einer Prüfsumme und meldet es.
 - Der Link steht im Browserverlauf und beim Dienst, über den er verschickt wird.
-- Reisezeit und Strecke sind erfunden. Die Namen der Rentiere stammen aus dem Gedicht „A Visit from St. Nicholas“ von 1823.
+- Reisezeit und Strecke sind erfunden und ergeben sich aus dem Brief; im Link stehen sie nicht. Die Namen der Rentiere stammen aus dem Gedicht „A Visit from St. Nicholas“ von 1823.
 - Kann das Gerät die Karibik nicht berechnen, erscheint die Flasche als Bild; bei reduzierter Bewegung stehen alle Szenen still.
 - Viele Handys geben Ton erst frei, wenn man den Bildschirm einmal berührt hat; bis dahin läuft der Anflug still. Lautlos gestellte Geräte bleiben still.
-- Zufall für Reisetexte, Schnee und Schellen: `crypto.getRandomValues`.
+- Zufall für Schnee und Schellen: `crypto.getRandomValues`.
 
 ---
 
@@ -64,8 +66,8 @@ Alles läuft ausschließlich im Browser; es wird nichts gespeichert und nichts �
 - Eine einzige HTML-Datei, reines HTML/CSS/JavaScript, keine Frameworks. Dazu `weihnachten.html`: eine kleine Weiterleitung, damit Weihnachtslinks im Messenger ein eigenes Vorschaubild haben.
 - Das Meer berechnet der Grafikchip Bild für Bild (WebGL 2, selbst geschriebene Shader), bis zur Auflösung 4K. Himmel, Wolken und Sand sind dafür in 3840 Pixeln Breite vorab berechnet; Palme, Flasche, Pergament, Siegel, Beigaben, Dorf und Gespann sind eigene 3D-Bilder.
 - Die Musik wird im Browser aus einzelnen Schwingungen errechnet (Web Audio API), ohne Tonaufnahme.
-- Kurze Adressen: `https://www.btm404.de/w` (Weihnachten) und `/f` (Flaschenpost) leiten nur auf diese Seite weiter. Links im älteren, längeren Format bleiben lesbar.
-- Textverdichtung mit gemischten Zusammenhangsmodellen und einem eigenen deutschen Wortschatz, Fotos mit einem eigenen Bildformat (Kosinustransformation, arithmetische Kodierung) – beides selbst geschrieben.
+- Kurze Adressen: `btm404.de/w` (Weihnachten) und `btm404.de/f` (Flaschenpost) leiten nur auf diese Seite weiter. Links in den älteren, längeren Formaten bleiben lesbar.
+- Textverdichtung mit gemischten Zusammenhangsmodellen und einem eigenen deutschen Wortschatz, selbst geschrieben.
 - Verschlüsselung mit der Web Crypto API des Browsers; QR-Codes nach ISO/IEC 18004 im Browser erzeugt.
 - Keine Cookies, keine Speicherung auf dem Gerät, kein Tracking.
 - Strenge Content Security Policy: Die Seite darf nichts von außen nachladen.
